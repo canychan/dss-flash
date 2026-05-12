@@ -80,6 +80,8 @@ contract DssFlash is IERC3156FlashLender, IVatDaiFlashLender {
 
     // --- Init ---
     constructor(address daiJoin_) public {
+        require(daiJoin_ != address(0), "DssFlash/invalid-daiJoin");
+
         wards[msg.sender] = 1;
         emit Rely(msg.sender);
 
